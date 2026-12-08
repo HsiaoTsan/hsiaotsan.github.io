@@ -11,3 +11,6 @@ blog/public/
 blog/resources/
 .hugo_build.lock
 hugo_stats.json
+
+# JetBrains IDE
+.idea/

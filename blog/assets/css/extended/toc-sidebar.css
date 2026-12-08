@@ -1,0 +1,129 @@
+/* Floating left-hand table of contents for single posts.
+   Below the breakpoint the theme's default inline collapsible ToC is kept. */
+
+/* Anchor targets clear the fixed site header when jumped to. */
+.post-content h1[id],
+.post-content h2[id],
+.post-content h3[id],
+.post-content h4[id] {
+    scroll-margin-top: calc(var(--header-height) + 20px);
+}
+
+/* The content column is centred and (--main-width + 2*--gap) wide, so its left
+   edge sits at 50vw - (--main-width/2 + --gap). Anchor the ToC's right edge just
+   left of that and let its width shrink with the margin, so the panel stays put
+   relative to the text instead of drifting on wide screens. */
+@media screen and (min-width: 1200px) {
+    .post-single > .toc {
+        --toc-gap: 28px;
+        --toc-edge: 12px;
+        --toc-offset: calc(50vw - (var(--main-width) / 2) - var(--gap) - var(--toc-gap));
+
+        position: fixed;
+        top: calc(var(--header-height) + 22px);
+        right: calc(50vw + (var(--main-width) / 2) + var(--gap) + var(--toc-gap));
+        width: min(280px, calc(var(--toc-offset) - var(--toc-edge)));
+        /* Only a safety net for very short windows: the metrics below are sized
+           so the whole list fits without scrolling on a normal laptop. */
+        max-height: calc(100vh - var(--header-height) - 48px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        margin-bottom: 0;
+        /* Nothing inside may sit left of the content box: overflow-y:auto makes
+           overflow-x compute to auto too, and leftward overflow is unreachable,
+           so it would simply be clipped. */
+        padding: 0 0 0 4px;
+        border: none;
+        background: none;
+        z-index: 10;
+    }
+
+    [data-theme="dark"] .post-single > .toc {
+        background: none;
+    }
+
+    /* The theme ships this as a <details>; keep it permanently open and drop the
+       disclosure affordance, since there is nothing to collapse into here. */
+    /* display:block rather than the default list-item, so no marker box is laid
+       out at all and the first letter cannot be clipped. */
+    .post-single > .toc details summary {
+        display: block;
+        margin-inline-start: 0;
+        padding-inline-start: 2px;
+        margin-bottom: 8px;
+        text-align: center;
+        cursor: default;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--secondary);
+        list-style: none;
+    }
+
+    .post-single > .toc details summary::marker,
+    .post-single > .toc details summary::-webkit-details-marker {
+        display: none;
+        content: "";
+    }
+
+    .post-single > .toc .inner {
+        margin: 0;
+        padding: 0;
+        opacity: 1;
+    }
+
+    /* The rail lives on each link rather than on the list, so the active bar
+       can replace it in place instead of being pulled over it. */
+    .post-single > .toc ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .post-single > .toc li ul {
+        margin-inline-start: 0;
+    }
+
+    .post-single > .toc li {
+        margin: 0;
+        list-style: none;
+    }
+
+    .post-single > .toc li > a {
+        display: block;
+        padding: 3px 10px;
+        border-inline-start: 2px solid var(--border);
+        font-size: 12.5px;
+        line-height: 1.35;
+        color: var(--secondary);
+        text-decoration: none;
+    }
+
+    /* Nested (h3) entries sit one step further in. */
+    .post-single > .toc li ul li > a {
+        padding-inline-start: 22px;
+        font-size: 12px;
+    }
+
+    .post-single > .toc li > a:hover {
+        color: var(--primary);
+        background: none;
+    }
+
+    .post-single > .toc li > a.toc-active {
+        color: var(--primary);
+        font-weight: 600;
+        border-inline-start-color: var(--primary);
+    }
+
+    /* Thin scrollbar so a long ToC does not shout. */
+    .post-single > .toc::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .post-single > .toc::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 3px;
+    }
+}

@@ -50,6 +50,8 @@ params:
       url: "https://www.linkedin.com/in/xiaocanli-uoft/"
 
   # Features
+  ShowToc: true
+  TocOpen: true
   ShowReadingTime: true
   ShowPostNavLinks: true
   ShowBreadCrumbs: true
